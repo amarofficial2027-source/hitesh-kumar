@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react'
 import { evaluationCriteria, profile } from '@/lib/portfolio'
 import { GitHubIcon } from './github-icon'
+import { LinkedInIcon } from './linkedin-icon'
 
 export function Hero() {
   const githubUrl = profile.githubUsername ? `https://github.com/${profile.githubUsername}` : null
@@ -8,10 +9,10 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="grid-backdrop pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr]">
-        <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <p className="font-mono text-sm text-accent">{profile.headline}</p>
-          <h1 id="hero-title" className="text-balance text-5xl font-semibold tracking-tight md:text-6xl">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:px-6 md:py-28 lg:grid-cols-[1.2fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <p className="font-mono text-xs text-accent md:text-sm">{profile.headline}</p>
+          <h1 id="hero-title" className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
             {profile.name}
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">{profile.summary}</p>
@@ -32,6 +33,17 @@ export function Hero() {
               >
                 <GitHubIcon className="size-4" />
                 GitHub
+              </a>
+            ) : null}
+            {profile.linkedinUrl ? (
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+              >
+                <LinkedInIcon className="size-4" />
+                LinkedIn
               </a>
             ) : (
               <a

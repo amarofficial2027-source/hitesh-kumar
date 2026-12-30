@@ -1,6 +1,7 @@
-import { Link2 as Linkedin, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { profile } from '@/lib/portfolio'
 import { GitHubIcon } from './github-icon'
+import { LinkedInIcon as Linkedin } from './linkedin-icon'
 import { SectionHeading } from './section-heading'
 
 export function ContactSection() {
@@ -12,12 +13,12 @@ export function ContactSection() {
       icon: GitHubIcon,
       external: true,
     },
-    profile.linkedinUrl && { href: profile.linkedinUrl, label: 'LinkedIn', icon: Linkedin, external: true },
+    profile.linkedinUrl && { href: profile.linkedinUrl, label: 'Connect on LinkedIn', icon: Linkedin, external: true },
   ].filter(Boolean) as { href: string; label: string; icon: React.ComponentType<{ className?: string }>; external: boolean }[]
 
   return (
-    <section aria-labelledby="contact-title" id="contact" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="flex flex-col gap-8 rounded-2xl border border-border bg-card p-8 md:p-12">
+    <section aria-labelledby="contact-title" id="contact" className="mx-auto max-w-6xl px-5 py-20 md:px-6">
+      <div className="flex flex-col gap-8 rounded-2xl border border-border bg-card p-6 md:p-12">
         <SectionHeading id="contact-title" eyebrow="Contact" title="Let's work with data together." />
         <p className="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Open to opportunities in data analysis, AI evaluation and data annotation.
