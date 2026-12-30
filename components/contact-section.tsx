@@ -26,14 +26,14 @@ export function ContactSection() {
         {channels.length > 0 ? (
           <ul className="flex flex-wrap gap-3">
             {channels.map(({ href, label, icon: Icon, external }) => (
-              <li key={href}>
+              <li key={href} className="min-w-0 max-w-full">
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-sm transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-sm transition-colors hover:border-accent hover:text-accent"
                 >
-                  <Icon className="size-4" />
-                  {label}
+                  <Icon className="size-4 shrink-0" />
+                  <span className="min-w-0 break-all">{label}</span>
                 </a>
               </li>
             ))}
