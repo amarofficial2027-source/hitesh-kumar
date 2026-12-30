@@ -8,7 +8,7 @@ export const profile = {
   summary:
     'I turn raw data into clear answers and help make AI systems more reliable by evaluating and annotating model outputs.',
   githubUsername: '',
-  email: 'hkchhonkarwar1@gmail.com',
+  email: 'hkchhonkarwara1@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/hitesh-kumar-b813a4417/',
 }
 
